@@ -1,16 +1,25 @@
-# Multi-intention
+# Multi-Intention Multimodal Classification
 
-Multimodal customer-support intention classification experiments built around image inputs and structured dialogue labels.
+Multimodal customer-support intention classification experiments for e-commerce conversations, combining text prompts, screenshot-style image inputs, and supervised fine-tuning launch scripts.
 
-## Included in this repository
-- `Multi-intention/data_fromat.py`: prompt and data formatting script
-- `Multi-intention/train.json`: training annotations
-- `Multi-intention/images/`: image assets for multimodal samples
-- `Multi-intention/run_sft.sh`: SFT launch script
-- `Multi-intention/多模态大模型-Qwen-VL原理与实践_38-50.pdf`: reference material
+## Project Snapshot
+- Task focus: classify customer intent from multi-turn dialogue and uploaded images
+- Scenario: e-commerce support workflows such as after-sales issues, logistics, refunds, packaging, and product usage questions
+- Assets included: prompt templates, training data, image corpus, and a Swift SFT launcher
+- Model workflow: prompt construction -> multimodal supervision data -> LoRA / SFT training
+
+## What Is In This Repository
+- `data_fromat.py`: prompt templates and data-formatting logic for text and image classification tasks
+- `train.json`: training annotations / formatted supervision data
+- `run_sft.sh`: Swift-based supervised fine-tuning launcher
+- `images/`: image corpus used by the multimodal task
+- `多模态大模型-Qwen-VL原理与实践_38-50.pdf`: supporting reference material
+
+## Training Outline
+1. Build formatted multimodal supervision examples
+2. Prepare train / validation splits
+3. Point `run_sft.sh` to the base model and dataset files
+4. Run LoRA-style fine-tuning with Swift on multi-GPU infrastructure
 
 ## Notes
-This repository was originally uploaded from a local archive, so the macOS archive artifacts (`__MACOSX`) have been removed.
-The current project files live under the `Multi-intention/` subdirectory.
-
-If this project will be used in a portfolio, the next cleanup step is to move the project files to the repository root and add experiment settings, metrics, and example predictions.
+This repository was originally uploaded from a nested archive structure. The project files now live at the repository root so the GitHub landing page surfaces the real entry points immediately.
